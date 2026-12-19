@@ -1,0 +1,7 @@
+{
+  "ext.name": "Matplotlib Chart Studio",
+  "ext.description": "Interactive Matplotlib gallery extension powered by Python 3.14t (PyO3 libs/py) and Pyodide html5_canvas_backend with a custom-drawn full Matplotlib toolbar.",
+  "nav.title": "Matplotlib Studio",
+  "app.name": "Matplotlib Chart Studio",
+  "app.shortDesc": "Interactive Pyodide HTML5 Canvas charts with custom toolbar and NumPy/Pandas presets"
+}
