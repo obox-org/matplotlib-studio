@@ -69,7 +69,7 @@ df = pd.DataFrame({
     "Quarter": ["Q1", "Q2", "Q3", "Q4"],
     "Python 3.14t": [84, 92, 108, 121],
     "Rust PyO3": [112, 126, 139, 156],
-    "Pyodide WASM": [68, 75, 89, 98],
+    "WebAgg": [94, 105, 118, 132],
 })
 err = np.array([3.2, 4.1, 3.8, 4.5])
 
@@ -79,7 +79,7 @@ w = 0.25
 fig, ax = plt.subplots(figsize=(7.6, 4.4), dpi=110)
 b1 = ax.bar(x - w, df["Python 3.14t"], width=w, yerr=err, capsize=3, label="Python 3.14t", color="#3b82f6")
 b2 = ax.bar(x, df["Rust PyO3"], width=w, yerr=err * 0.8, capsize=3, label="Rust PyO3 (.pyd)", color="#10b981")
-b3 = ax.bar(x + w, df["Pyodide WASM"], width=w, yerr=err * 0.9, capsize=3, label="Pyodide Canvas", color="#f59e0b")
+b3 = ax.bar(x + w, df["WebAgg"], width=w, yerr=err * 0.9, capsize=3, label="Matplotlib WebAgg", color="#f59e0b")
 
 for bars in (b1, b2, b3):
     ax.bar_label(bars, padding=4, fontsize=8, fmt="%.0f")

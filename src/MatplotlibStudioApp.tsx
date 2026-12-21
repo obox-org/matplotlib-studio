@@ -11,9 +11,9 @@ import {
   useObox,
   useWorkbench,
   type MicroAppProps,
+  type MplLoadProgress,
   type MplSubplotParams,
   type MplToolbarMode,
-  type PyodideLoadProgress,
 } from '@obox/api';
 import { CHART_PRESETS } from './chartPresets';
 import { MatplotlibToolbar } from './MatplotlibToolbar';
@@ -38,7 +38,7 @@ export default function MatplotlibStudioApp({ locale }: MicroAppProps) {
   const [showEditor, setShowEditor] = useState<boolean>(true);
   const [gridEnabled, setGridEnabled] = useState<boolean>(true);
 
-  const [progress, setProgress] = useState<PyodideLoadProgress>({ stage: 'idle', message: '' });
+  const [progress, setProgress] = useState<MplLoadProgress>({ stage: 'idle', message: '' });
   const [running, setRunning] = useState<boolean>(false);
   const [hasFigure, setHasFigure] = useState<boolean>(false);
   const [toolbarMode, setToolbarMode] = useState<MplToolbarMode>('none');
@@ -49,7 +49,7 @@ export default function MatplotlibStudioApp({ locale }: MicroAppProps) {
   const [stdout, setStdout] = useState<string>('');
   const [stderr, setStderr] = useState<string>('');
   const [durationMs, setDurationMs] = useState<number | null>(null);
-  const [backendLabel, setBackendLabel] = useState<string>('Pyodide html5_canvas_backend');
+  const [backendLabel, setBackendLabel] = useState<string>('Rust PyO3 (.pyd) · WebAgg');
 
   const canvasHostRef = useRef<HTMLDivElement | null>(null);
   const renderSeqRef = useRef<number>(0);
@@ -85,9 +85,9 @@ export default function MatplotlibStudioApp({ locale }: MicroAppProps) {
           return;
         }
 
-        // Matplotlib scripts render interactively via Pyodide + module://matplotlib_pyodide.html5_canvas_backend
+        // Matplotlib scripts render interactively via Rust middleware -> obox_py.pyd -> Matplotlib WebAgg
         if (!canvasHostRef.current) return;
-        setBackendLabel('Pyodide html5_canvas_backend');
+        setBackendLabel('Rust PyO3 (.pyd) · WebAgg');
 
         const themePayload = useClassic
           ? ({ classic: true } as const)
@@ -210,8 +210,8 @@ export default function MatplotlibStudioApp({ locale }: MicroAppProps) {
           </div>
           <div className="text-[11px] text-[var(--wb-text-muted)] mt-1">
             {isZh
-              ? 'Python 3.14t (PyO3) · Pyodide HTML5 Canvas'
-              : 'Python 3.14t (PyO3) · Pyodide HTML5 Canvas'}
+              ? 'Python 3.14t (Rust PyO3 .pyd) · Matplotlib WebAgg'
+              : 'Python 3.14t (Rust PyO3 .pyd) · Matplotlib WebAgg'}
           </div>
         </div>
 
