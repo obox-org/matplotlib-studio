@@ -8,6 +8,7 @@
   "icon": "Activity",
   "category": "developer",
   "source": "user",
+  "main": "extensions.js",
   "contributes": {
     "activityBar": [
       {
@@ -28,7 +29,10 @@
         "category": "developer",
         "entry": "src/MatplotlibStudioApp.tsx",
         "defaultLaunchMode": "embedded",
-        "defaultSize": { "width": 1080, "height": 700 }
+        "defaultSize": {
+          "width": 1080,
+          "height": 700
+        }
       }
     ]
   }
